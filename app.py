@@ -39,7 +39,10 @@ def create_app() -> Flask:
     return app
 
 
+# Top-level Flask WSGI instance required by Vercel and WSGI servers (e.g. gunicorn)
+app = create_app()
+
+
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "5000"))
-    flask_app = create_app()
-    flask_app.run(host="127.0.0.1", port=port, debug=False)
+    app.run(host="127.0.0.1", port=port, debug=False)
