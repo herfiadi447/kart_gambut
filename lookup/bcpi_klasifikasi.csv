@@ -1,0 +1,6 @@
+skor,kelas,min_exclusive,max_inclusive,sumber
+1,Sangat Rendah,,1.8,Tabel 2-2 & Query hal. 24
+2,Rendah,1.8,2.6,Tabel 2-2 & Query hal. 24
+3,Sedang,2.6,3.4,Tabel 2-2 & Query hal. 24
+4,Tinggi,3.4,4.2,Tabel 2-2 & Query hal. 25
+5,Sangat Tinggi,4.2,,Tabel 2-2 & Query hal. 25

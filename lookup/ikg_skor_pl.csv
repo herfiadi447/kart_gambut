@@ -1,0 +1,23 @@
+pl,preset_a_tabel_2_3,preset_b_query_arcgis,konflik
+Bandara/ Pelabuhan,1,1,TIDAK
+Hutan Lahan Kering Primer,5,5,TIDAK
+Hutan Lahan Kering Sekunder,5,5,TIDAK
+Hutan Mangrove Primer,5,5,TIDAK
+Hutan Mangrove Sekunder,5,5,TIDAK
+Hutan Rawa Primer,4,4,TIDAK
+Hutan Rawa Sekunder,4,4,TIDAK
+Hutan Tanaman,3,3,TIDAK
+Lahan Terbuka,2,1,YA
+Perkebunan,2,2,TIDAK
+Permukiman,1,1,TIDAK
+Permukiman Transmigrasi,1,1,TIDAK
+Pertambangan,1,1,TIDAK
+Pertanian Lahan Kering,2,2,TIDAK
+Pertanian Lahan Kering Campur,2,2,TIDAK
+Rawa,3,3,TIDAK
+Savana/ Padang Rumput,4,5,YA
+Sawah,2,2,TIDAK
+Semak Belukar,3,3,TIDAK
+Semak Belukar Rawa,3,3,TIDAK
+Tambak,2,2,TIDAK
+Tubuh Air,3,5,YA

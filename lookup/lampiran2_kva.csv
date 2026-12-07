@@ -1,0 +1,95 @@
+vga_250,PGA,PHK,PPK,PYA,PGN,PKU
+Vegetasi hutan batuan ultrabasa pamah,3,3,2,2,2,4
+Vegetasi hutan batuan ultrabasa pamah monsun,2,2,1,1,2,4
+Vegetasi hutan batuan ultrabasa pamah monsun malar hijau,3,3,2,2,2,4
+Vegetasi hutan batuan ultrabasa pamah monsun merangas,2,2,1,1,2,4
+Vegetasi hutan batuan ultrabasa pegunungan,2,1,1,2,2,4
+Vegetasi hutan batuan ultrabasa pegunungan alpin,2,1,1,1,1,4
+Vegetasi hutan batuan ultrabasa pegunungan atas,2,1,1,2,1,4
+Vegetasi hutan batuan ultrabasa pegunungan atas monsun,2,1,1,1,1,4
+Vegetasi hutan batuan ultrabasa pegunungan bawah,2,1,1,3,2,4
+Vegetasi hutan batuan ultrabasa pegunungan bawah monsun,2,1,1,2,2,4
+Vegetasi hutan batuan ultrabasa pegunungan subalpin,2,1,1,1,1,4
+Vegetasi hutan batugamping pamah,4,2,2,2,3,4
+Vegetasi hutan batugamping pamah monsun,3,3,1,2,2,4
+Vegetasi hutan batugamping pamah monsun malar hijau,3,3,2,3,3,4
+Vegetasi hutan batugamping pamah monsun merangas,3,2,1,2,2,4
+Vegetasi hutan batugamping pamah monsun merangas pada bentangalam karst,4,3,2,3,2,4
+Vegetasi hutan batugamping pamah monsun pada bentangalam karst,4,3,2,2,3,4
+Vegetasi hutan batugamping pamah pada bentangalam karst,4,3,4,3,3,4
+Vegetasi hutan batugamping pegunungan alpin,3,1,1,2,1,4
+Vegetasi hutan batugamping pegunungan atas,3,1,1,2,1,4
+Vegetasi hutan batugamping pegunungan atas monsun pada bentangalam karst,4,2,2,2,2,4
+Vegetasi hutan batugamping pegunungan atas pada bentangalam karst,4,1,2,3,1,4
+Vegetasi hutan batugamping pegunungan bawah,3,1,4,3,3,4
+Vegetasi hutan batugamping pegunungan bawah monsun,2,1,2,2,2,4
+Vegetasi hutan batugamping pegunungan bawah monsun pada bentangalam karst,4,2,2,3,2,4
+Vegetasi hutan batugamping pegunungan bawah pada bentangalam karst,4,2,2,3,3,4
+Vegetasi hutan batugamping pegunungan monsun pada bentangalam karst,4,2,2,2,2,4
+Vegetasi hutan batugamping pegunungan pada bentangalam karst,4,2,2,3,3,4
+Vegetasi hutan batugamping pegunungan subalpin,3,1,1,1,1,4
+Vegetasi hutan batugamping pegunungan subalpin monsun pada bentangalam karst,4,1,1,1,1,4
+Vegetasi hutan batugamping pegunungan subalpin pada bentangalam karst,4,1,1,2,1,4
+Vegetasi hutan danau,4,4,4,3,3,4
+Vegetasi hutan danau gambut,4,3,4,2,2,5
+Vegetasi hutan dipterokarpa pamah,5,5,5,4,5,5
+Vegetasi hutan gambut,4,3,4,2,3,5
+Vegetasi hutan kerangas,3,3,2,2,2,4
+Vegetasi hutan kerangas monsun,2,2,1,1,2,5
+Vegetasi hutan pamah (non dipterokarpa),5,5,5,4,5,4
+Vegetasi hutan pamah monsun malar hijau,4,4,2,3,3,5
+Vegetasi hutan pamah monsun merangas,4,3,1,2,2,4
+Vegetasi hutan pantai,4,4,2,3,3,4
+Vegetasi hutan pantai monsun,4,2,1,2,2,5
+Vegetasi hutan pegunungan atas,2,1,2,3,3,4
+Vegetasi hutan pegunungan atas monsun,3,1,1,2,2,5
+Vegetasi hutan pegunungan bawah,2,2,4,3,4,4
+Vegetasi hutan pegunungan bawah monsun,3,1,1,2,2,4
+Vegetasi hutan pegunungan monsun merangas pada bukit tinggi,2,1,1,2,2,5
+Vegetasi hutan pegunungan subalpin,2,1,1,1,1,5
+Vegetasi hutan pegunungan subalpin monsun,2,1,1,1,1,4
+Vegetasi hutan rawa air payau,2,2,2,2,3,5
+Vegetasi hutan rawa air payau monsun pada bentangalam karst,3,2,2,3,2,5
+Vegetasi hutan rawa air payau pada bentangalam karst,4,2,2,3,3,5
+Vegetasi hutan rawa air tawar,4,4,4,3,5,5
+Vegetasi hutan rawa air tawar monsun,4,3,2,2,4,5
+Vegetasi hutan rawa air tawar monsun pada bentangalam karst,4,2,2,3,2,5
+Vegetasi hutan rawa air tawar pada bentangalam karst,4,3,4,3,4,5
+Vegetasi hutan tepian sungai air payau,2,2,1,2,2,4
+Vegetasi hutan tepian sungai air tawar,4,2,2,3,3,5
+Vegetasi hutan tepian sungai air tawar monsun malar hijau,4,3,2,3,3,5
+Vegetasi litoral,1,1,1,1,4,5
+Vegetasi mangrove,4,3,5,3,5,5
+Vegetasi mangrove monsun,4,4,4,2,4,5
+Vegetasi nipah,4,3,4,2,4,4
+Vegetasi nipah monsun,4,3,2,2,3,4
+Vegetasi padang rumput lahan kering pamah,3,3,2,2,3,3
+Vegetasi padang rumput pamah monsun,2,2,1,1,2,4
+Vegetasi padang rumput rawa air payau,2,2,1,1,2,4
+Vegetasi padang rumput rawa air payau monsun,2,2,1,1,1,4
+Vegetasi padang rumput rawa air tawar,3,3,2,2,3,4
+Vegetasi padang rumput rawa air tawar monsun,3,3,2,2,4,4
+Vegetasi padang rumput rawa gambut,3,3,2,1,2,5
+Vegetasi padang rumput tepian sungai air payau,2,2,1,3,3,4
+Vegetasi sagu,3,3,4,3,5,4
+Vegetasi sagu monsun,4,4,2,3,5,4
+Vegetasi salju batugamping pegunungan alpin,2,1,1,2,1,5
+Vegetasi savana lahan kering pamah,2,2,2,2,2,3
+Vegetasi savana pamah monsun,3,3,2,2,2,4
+Vegetasi savana pegunungan monsun,2,1,1,2,2,4
+Vegetasi savana rawa air payau,2,2,1,2,2,4
+Vegetasi savana rawa air tawar,3,3,2,3,3,4
+Vegetasi savana rawa gambut,3,2,2,2,2,5
+Vegetasi savana tepian danau,4,3,4,3,3,4
+Vegetasi terna rawa air payau,2,2,1,2,3,4
+Vegetasi terna rawa air payau monsun,2,2,1,2,2,4
+Vegetasi terna rawa air payau monsun pada bentangalam karst,3,2,1,3,2,4
+Vegetasi terna rawa air payau pada bentangalam karst,3,2,2,3,3,4
+Vegetasi terna rawa air tawar,3,3,4,3,4,4
+Vegetasi terna rawa air tawar monsun,3,2,2,2,3,4
+Vegetasi terna rawa gambut,3,2,2,2,3,5
+Vegetasi terna savana rawa gambut,2,2,2,2,2,5
+Vegetasi terna tepian danau,3,2,2,3,3,4
+Vegetasi terna tepian danau pegunungan,4,2,2,3,3,4
+Vegetasi terna tepian sungai air payau,3,2,1,2,3,4
+Vegetasi terna tepian sungai air tawar,3,2,2,3,4,4

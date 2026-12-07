@@ -1,0 +1,24 @@
+# Python virtual environment & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+
+# Local spatial input data & generated run outputs (keep folder structure via .gitkeep)
+data_input/*
+!data_input/.gitkeep
+output/*
+!output/.gitkeep
+
+# Reference PDF documents (keep repository lightweight, code-only)
+*.pdf
+
+# OS / Editor / Environment files
+.env
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

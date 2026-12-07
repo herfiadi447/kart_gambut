@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D3TLH Nasional 2025 — WebGIS Lokal (BCPI &amp; IKG)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <header class="brand">
+        <div class="brand-row">
+          <div>
+            <h1>D3TLH Nasional 2025</h1>
+            <p>WebGIS Lokal &bull; BCPI &amp; Karst-Gambut (IKG)</p>
+          </div>
+          <span class="brand-pill">Lokal</span>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="data" role="tab" aria-selected="true">Data <span id="tab-count-data" class="tab-count">0</span></button>
+        <button class="tab-btn" data-tab="bcpi" role="tab" aria-selected="false">BCPI</button>
+        <button class="tab-btn" data-tab="ikg" role="tab" aria-selected="false">Karst-Gambut</button>
+        <button class="tab-btn" data-tab="hasil" role="tab" aria-selected="false">Hasil <span id="tab-count-hasil" class="tab-count">0</span></button>
+      </nav>
+
+      <!-- TAB 1: DATA MANAGER -->
+      <section id="tab-data" class="tab-panel active">
+        <div class="card">
+          <h3>Unggah / Tambah Data Input</h3>
+          <p class="hint">Format: ZIP SHP, SHP (beserta .dbf/.shx/.prj), GPKG, atau GeoJSON. File disimpan read-only di <code>data_input/</code>.</p>
+          <label id="dropzone" class="dropzone" for="file-upload">
+            <input type="file" id="file-upload" multiple accept=".zip,.shp,.dbf,.shx,.prj,.cpg,.gpkg,.geojson,.json" />
+            <div class="dropzone-title">Klik atau seret file spasial ke sini</div>
+            <div id="upload-file-list" class="dropzone-sub">Belum ada file dipilih</div>
+          </label>
+          <div class="row-actions">
+            <button id="btn-upload" class="btn primary">Unggah ke data_input/</button>
+            <button id="btn-refresh-data" class="btn">Muat Ulang</button>
+          </div>
+          <div id="upload-status" class="status-msg"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head-row">
+            <h3>Daftar Dataset (<code>data_input/</code>)</h3>
+            <span id="dataset-count-label" class="meta-pill">0 file</span>
+          </div>
+          <div id="dataset-list" class="dataset-list">Memuat...</div>
+        </div>
+
+        <div class="card">
+          <h3>Detail &amp; Inspeksi Dataset</h3>
+          <div id="dataset-detail" class="detail-box empty-hint">Pilih salah satu dataset untuk inspeksi CRS, kolom, mode PL, dan pratinjau peta.</div>
+        </div>
+
+        <div class="card">
+          <h3>Editor Tabel Lookup (<code>lookup/</code>)</h3>
+          <p class="hint">Semua tabel skor, alias PL, dan mapping kode numerik KLHK dapat diedit langsung tanpa menyentuh kode.</p>
+          <div class="row-actions">
+            <select id="lookup-select"></select>
+            <button id="btn-open-lookup" class="btn">Buka &amp; Edit</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MODUL BCPI -->
+      <section id="tab-bcpi" class="tab-panel">
+        <div class="card">
+          <h3>1. Layer Input BCPI</h3>
+          <label class="field-label">Ekoregion (KLHK 1:250.000)
+            <select id="bcpi-eko-select"></select>
+          </label>
+          <div class="grid-2">
+            <label class="field-label">Kolom KBA
+              <select id="bcpi-kba-col"></select>
+            </label>
+            <label class="field-label">Kolom VGA
+              <select id="bcpi-vga-col"></select>
+            </label>
+          </div>
+          <label class="field-label">Penutupan Lahan (1:250.000)
+            <select id="bcpi-pl-select"></select>
+          </label>
+          <div class="grid-2">
+            <label class="field-label">Kolom PL
+              <select id="bcpi-pl-col"></select>
+            </label>
+            <label class="field-label">Suffix Tahun (PL23/PL24)
+              <input type="text" id="bcpi-year-suffix" value="23" maxlength="4" />
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>2. Pulau (PGN) &amp; Kriteria Khusus PHK</h3>
+          <label class="field-label">Pilihan Pulau Manual (untuk skor PGN Lampiran 3)
+            <select id="bcpi-pulau-select"></select>
+          </label>
+          <label class="field-label">Layer Pulau (Opsional — jika tersedia di data_input/)
+            <select id="bcpi-pulau-layer-select"><option value="">-- Tidak pakai (gunakan pilihan manual) --</option></select>
+          </label>
+          <label class="field-label">Layer Pendukung PHK (a) Opsional (Homerange / KBA / IBA / Preservasi)</label>
+          <div id="bcpi-phk-support-list" class="checkbox-list"></div>
+          <div id="bcpi-phk-a-warning" class="warn-box">
+            <strong>Peringatan PHK (a):</strong> Belum ada layer pendukung dipilih. Kriteria khusus PHK (a) akan ditandai <code>a:tidak dievaluasi</code> pada field <code>KK_PHK</code> dan dicatat di laporan QA.
+          </div>
+          <label class="check-row">
+            <input type="checkbox" id="bcpi-include-ht" />
+            <span>Sertakan <strong>Hutan Tanaman</strong> dalam kriteria khusus PHK (a) <em>(default: OFF)</em></span>
+          </label>
+        </div>
+
+        <div class="card">
+          <h3>3. Opsi Konflik Dokumen &amp; Audit</h3>
+          <label class="field-label">Klasifikasi BCPI (Konflik Dokumen #4)
+            <select id="bcpi-class-mode"></select>
+          </label>
+          <label class="field-label">Mode Overlay Ekoregion &times; PL
+            <select id="bcpi-overlay-mode"></select>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="bcpi-save-services" />
+            <span>Simpan 4 layer antara per jasa lingkungan (<code>IJLH_PGA/PPK/PGN/PHK</code>) ke GPKG untuk audit</span>
+          </label>
+          <div class="info-box">
+            <strong>Catatan Konflik Dokumen #2&ndash;#5:</strong><br/>
+            &bull; Typo <code>PYP</code>/<code>PPP_23</code> dibakukan menjadi <code>PGA/PPK/PGN/PHK</code>.<br/>
+            &bull; Kolom <code>PYA</code> (Penyedia Air) Lampiran 3 diabaikan.<br/>
+            &bull; Anomali <code>Permukiman Transmigrasi</code> (Jawa) = <code>0</code> dipertahankan &amp; dilaporkan di QA.
+          </div>
+          <div class="row-actions">
+            <button id="btn-run-bcpi" class="btn primary full-w">Jalankan Analisis BCPI</button>
+          </div>
+          <div id="bcpi-progress" class="progress-wrap hidden"><div class="progress-bar"></div><span id="bcpi-progress-text">Memproses BCPI...</span></div>
+          <div id="bcpi-status" class="status-msg"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: MODUL IKG (KARST & GAMBUT) -->
+      <section id="tab-ikg" class="tab-panel">
+        <div class="card">
+          <h3>1. Layer Input Karst &amp; Gambut (IKG)</h3>
+          <label class="field-label">Ekoregion (KLHK 1:250.000)
+            <select id="ikg-eko-select"></select>
+          </label>
+          <label class="field-label">Kolom KBA_250
+            <select id="ikg-kba-col"></select>
+          </label>
+          <label class="field-label">Penutupan Lahan (1:250.000)
+            <select id="ikg-pl-select"></select>
+          </label>
+          <label class="field-label">Kolom PL
+            <select id="ikg-pl-col"></select>
+          </label>
+          <label class="field-label">Layer Batas Administrasi (Opsional — untuk overlay per Kecamatan/Kabupaten/Desa)
+            <select id="ikg-admin-select"><option value="">-- Otomatis pakai kolom wilayah di Ekoregion (jika ada) --</option></select>
+          </label>
+          <label id="ikg-admin-col-wrap" class="field-label hidden">Kolom Wilayah Administrasi
+            <select id="ikg-admin-col"></select>
+          </label>
+        </div>
+
+        <div class="card">
+          <h3>2. Tahap 1 — Pilihan Kelas Karst &amp; Gambut</h3>
+          <p class="hint">Default: 5 kelas pada hal. cetak 25. Anda dapat memindai layer ekoregion atau mengedit daftar kelas.</p>
+          <div class="row-actions wrap">
+            <button id="btn-ikg-discover" class="btn">Muat Kelas Ekoregion</button>
+            <button id="btn-ikg-autodetect" class="btn">Cari Otomatis 'karst/gambut'</button>
+            <button id="btn-ikg-reset-default" class="btn">Reset 5 Default</button>
+          </div>
+          <div id="ikg-kba-list" class="checkbox-list tall"></div>
+          <div class="row-actions">
+            <input type="text" id="ikg-custom-kba" placeholder="Tambah nama kelas KBA_250 manual..." />
+            <button id="btn-ikg-add-kba" class="btn">+ Tambah</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>3. Tahap 2 — Preset Skor KLS_KG (Konflik #1)</h3>
+          <div class="warn-box">
+            <strong>Konflik Dokumen #1 (hal. 26):</strong> Tabel 2-3 dan Query ArcGIS berbeda pada 3 kelas:
+            <code>Lahan Terbuka</code> (2 vs 1), <code>Savana/ Padang Rumput</code> (4 vs 5), dan <code>Tubuh Air</code> (3 vs 5).
+          </div>
+          <label class="field-label">Pilih Preset Skor
+            <select id="ikg-preset-select"></select>
+          </label>
+          <div id="ikg-manual-scores-wrap" class="hidden">
+            <p class="hint">Edit skor 1&ndash;5 per kelas PL (baris kuning = konflik Tabel 2-3 vs Query ArcGIS):</p>
+            <div id="ikg-manual-scores-table" class="mini-table-wrap"></div>
+          </div>
+          <label class="check-row">
+            <input type="checkbox" id="ikg-include-non-kg" />
+            <span>Sertakan area <strong>non-karst/gambut</strong> agar peta utuh (tidak bolong) dengan keterangan <code>Tidak Ada</code></span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="ikg-save-stage1-shp" />
+            <span>Simpan juga Tahap 1 (<code>Sebaran Karst Gambut</code>) sebagai SHP terpisah</span>
+          </label>
+          <div class="row-actions">
+            <button id="btn-run-ikg" class="btn primary full-w">Jalankan Analisis IKG</button>
+          </div>
+          <div id="ikg-progress" class="progress-wrap hidden"><div class="progress-bar"></div><span id="ikg-progress-text">Memproses IKG...</span></div>
+          <div id="ikg-status" class="status-msg"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: HASIL & EKSPOR -->
+      <section id="tab-hasil" class="tab-panel">
+        <div class="card">
+          <div class="card-head-row">
+            <h3>Riwayat Run</h3>
+            <div class="row-actions no-mt">
+              <select id="runs-filter" class="compact-select">
+                <option value="">Semua Modul</option>
+                <option value="bcpi">BCPI</option>
+                <option value="ikg">IKG</option>
+              </select>
+              <button id="btn-refresh-runs" class="btn">Refresh</button>
+            </div>
+          </div>
+          <div id="runs-list" class="runs-list">Belum ada hasil run.</div>
+        </div>
+
+        <div id="active-result-panel" class="hidden">
+          <div class="card">
+            <div class="card-head-row">
+              <h3 id="res-title">Ringkasan Hasil</h3>
+              <button id="btn-delete-run" class="btn danger compact" title="Hapus folder output run ini">Hapus Run</button>
+            </div>
+            <div id="res-kpi-strip" class="kpi-strip"></div>
+            <div id="res-meta" class="detail-box"></div>
+            <div class="row-actions">
+              <a id="btn-download-bundle" class="btn primary" href="#" download>Ekspor SHP + Excel (.zip)</a>
+              <button id="btn-show-on-map" class="btn">Tampilkan di Peta</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Grafik &amp; Rekap Luas per Kelas (ha)</h3>
+            <div id="res-chart" class="bar-chart"></div>
+            <div id="res-table-wrap" class="mini-table-wrap"></div>
+          </div>
+
+          <div class="card">
+            <h3>Laporan QA &amp; Peringatan Konflik</h3>
+            <div id="res-qa-list" class="qa-list"></div>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <main class="map-wrap">
+      <button id="btn-toggle-sidebar" class="sidebar-toggle" title="Tampilkan / Sembunyikan Panel Samping" aria-label="Toggle sidebar">&lsaquo;</button>
+      <div id="map"></div>
+
+      <div id="map-toolbar" class="map-toolbar">
+        <label class="opacity-control" title="Atur transparansi layer hasil di peta">
+          <span>Opasitas</span>
+          <input type="range" id="map-opacity-slider" min="15" max="100" value="72" />
+          <span id="map-opacity-val" class="num">72%</span>
+        </label>
+        <button id="btn-clear-map" class="btn compact" title="Bersihkan semua layer pratinjau di peta">Bersihkan Peta</button>
+      </div>
+
+      <div id="map-legend" class="map-legend">
+        <div class="legend-head">
+          <span class="legend-title">Klasifikasi 5 Kelas (D3TLH 2025)</span>
+          <button id="btn-toggle-legend" class="legend-toggle" title="Lipat / Buka Legenda" aria-label="Toggle legenda">&minus;</button>
+        </div>
+        <div id="legend-body" class="legend-body">
+          <div class="legend-item"><span class="swatch" style="background:#1a9850"></span>Sangat Tinggi (5 / &gt;4,2)</div>
+          <div class="legend-item"><span class="swatch" style="background:#91cf60"></span>Tinggi (4 / &gt;3,4&ndash;4,2)</div>
+          <div class="legend-item"><span class="swatch" style="background:#fee08b"></span>Sedang (3 / &gt;2,6&ndash;3,4)</div>
+          <div class="legend-item"><span class="swatch" style="background:#fc8d59"></span>Rendah (2 / &gt;1,8&ndash;2,6)</div>
+          <div class="legend-item"><span class="swatch" style="background:#d73027"></span>Sangat Rendah (1 / &le;1,8)</div>
+          <div class="legend-item"><span class="swatch" style="background:#e5e7eb"></span>Tidak Ada (Non-Karst/Gambut)</div>
+          <div class="legend-item"><span class="swatch" style="background:#9e9e9e"></span>Tanpa Skor / QA</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL LOOKUP EDITOR -->
+  <div id="lookup-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="lookup-modal-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="lookup-modal-title">Lookup CSV</h3>
+        <div class="modal-header-actions">
+          <input type="text" id="lookup-search" class="lookup-search" placeholder="Cari baris (mis. karst, hutan, 2001)..." />
+          <button id="btn-close-lookup" class="btn">Tutup</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="lookup-table-wrap"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-add-lookup-row" class="btn">+ Tambah Baris</button>
+        <button id="btn-save-lookup" class="btn primary">Simpan ke CSV</button>
+        <span id="lookup-save-status" class="status-msg"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
